@@ -26,8 +26,7 @@ docker buildx build -f Containerfile .             # or: podman build -f Contain
 devenv shell -- actionlint && devenv shell -- zizmor --offline .github/workflows
 ```
 
-devenv.lock is not committed until platform-kit v0.1.0 is published (the import needs it); then
-`devenv update` and commit; refresh it the same way. Against an unpublished platform-kit:
+devenv.lock is refreshed weekly by `update.yaml` (a PR). Against an unpublished platform-kit:
 `devenv -o platform-kit path:../platform-kit test`.
 
 ## Rules
