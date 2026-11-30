@@ -14,6 +14,11 @@ in `meta/delivery.md`.
 
 ## How the call is authenticated
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/service-auth-dark.png">
+  <img alt="The kubelet projects a ServiceAccount token with audience notes-api into notes-stats, which reads the file on every call and sends it as a Bearer token; notes-api checks the signature against the kube-apiserver's keys, the audience and that the subject is on its allowlist. No API key to leak, share or rotate." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/service-auth-light.png">
+</picture>
+
 `deploy/deploy.cue` says `network: calls: [{app: "notes-api"}]`. The platform renders from that:
 
 - an egress rule to notes-api in the CiliumNetworkPolicy,
