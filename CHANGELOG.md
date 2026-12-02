@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/homelab-selfuryon/notes-stats/compare/v0.1.0...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* enable metrics and add the render-diff job ([#34](https://github.com/homelab-selfuryon/notes-stats/issues/34)) ([cc61c13](https://github.com/homelab-selfuryon/notes-stats/commit/cc61c1350dda9e14d9178eeb84fe0b65f364a698))
+* serve Prometheus metrics on METRICS_PORT ([#31](https://github.com/homelab-selfuryon/notes-stats/issues/31)) ([21807ce](https://github.com/homelab-selfuryon/notes-stats/commit/21807ceb7b48a86bee9ec55e40672c449a18138c))
+
 ## 0.1.0 (2026-11-11)
 
 
