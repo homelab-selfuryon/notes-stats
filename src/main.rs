@@ -4,7 +4,7 @@ use std::{
 };
 
 use anyhow::{Context, Result};
-use notes_stats::{AppState, config::Config, notes_api::NotesApi, routes};
+use notes_stats::{AppState, config::Config, metrics, notes_api::NotesApi, routes};
 use tokio::{net::TcpListener, signal};
 use tracing_subscriber::{EnvFilter, fmt};
 
@@ -23,9 +23,28 @@ async fn main() -> Result<()> {
     // `[::]`: IPv6 and, with the Linux default bindv6only=0, IPv4 too. The cluster is IPv6-first:
     // an IPv4-only listener refuses the kubelet probes on the pod's IPv6 address.
     let addr = SocketAddr::from((Ipv6Addr::UNSPECIFIED, config.port));
+    let metrics_port = config.metrics_port;
+    let (version, app_env) = (config.app_version.clone(), config.app_env.clone());
     let state = AppState::new(config, notes_api);
     let ready = state.ready.clone();
     let app = routes::router(state);
+
+    // `/metrics` on its own port (platform-kit `metrics: true`). It stops with the process:
+    // scrapes need no draining.
+    if let Some(port) = metrics_port {
+        let handle = metrics::install()?;
+        ::metrics::gauge!("app_info", "version" => version, "env" => app_env).set(1.0);
+        let addr = SocketAddr::from((Ipv6Addr::UNSPECIFIED, port));
+        let listener = TcpListener::bind(addr)
+            .await
+            .with_context(|| format!("binding {addr}"))?;
+        tracing::info!(%addr, "serving metrics");
+        tokio::spawn(async move {
+            if let Err(e) = axum::serve(listener, metrics::router(handle)).await {
+                tracing::error!(error = %e, "metrics listener stopped");
+            }
+        });
+    }
 
     let listener = TcpListener::bind(addr)
         .await

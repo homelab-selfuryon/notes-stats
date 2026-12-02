@@ -1,5 +1,5 @@
 //! Non-secret configuration, from environment variables. The platform sets `PORT`, `APP_ENV`,
-//! `APP_VERSION` and, for every entry of `network.calls`, `<CALLEE>_URL` (here `NOTES_API_URL`);
+//! `APP_VERSION`, `METRICS_PORT` (with `metrics: true`) and, for every entry of `network.calls`, `<CALLEE>_URL` (here `NOTES_API_URL`);
 //! anything else comes from `env:` in `deploy/deploy.cue`.
 
 use std::{path::PathBuf, time::Duration};
@@ -14,6 +14,8 @@ pub const DEFAULT_NOTES_API_URL: &str = "http://notes-api";
 #[derive(Debug, Clone)]
 pub struct Config {
     pub port: u16,
+    /// Port of the `/metrics` listener; `None` without `metrics: true`.
+    pub metrics_port: Option<u16>,
     pub app_env: String,
     pub app_version: String,
     /// How long to keep serving after SIGTERM with `/readyz` failing.
@@ -47,8 +49,14 @@ impl Config {
                 None => Ok(Duration::from_secs(default)),
             }
         };
+        let metrics_port = match get("METRICS_PORT") {
+            Some(v) => Some(v.parse().with_context(|| format!("METRICS_PORT={v:?}"))?),
+            None => None,
+        };
+
         Ok(Self {
             port,
+            metrics_port,
             app_env: get("APP_ENV").unwrap_or_else(|| "local".to_owned()),
             app_version: get("APP_VERSION").unwrap_or_else(|| "dev".to_owned()),
             shutdown_delay: secs("SHUTDOWN_DELAY_SECS", 2)?,
