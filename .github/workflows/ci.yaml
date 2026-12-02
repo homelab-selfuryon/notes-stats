@@ -19,12 +19,12 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: homelab-selfuryon/github-workflows/.github/workflows/rust-ci.yaml@e7d5b1ed978b67aa2becd08d15d89537d11ec979 # v1.1.2
+    uses: homelab-selfuryon/github-workflows/.github/workflows/rust-ci.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
 
   lint-workflows:
     permissions:
       contents: read
-    uses: homelab-selfuryon/github-workflows/.github/workflows/lint-workflows.yaml@e7d5b1ed978b67aa2becd08d15d89537d11ec979 # v1.1.2
+    uses: homelab-selfuryon/github-workflows/.github/workflows/lint-workflows.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
 
   # The single required status check (branch ruleset in platform-terraform/github).
   final-check:
