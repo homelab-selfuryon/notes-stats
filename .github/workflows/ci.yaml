@@ -19,12 +19,12 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: homelab-selfuryon/github-workflows/.github/workflows/rust-ci.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
+    uses: homelab-selfuryon/github-workflows/.github/workflows/rust-ci.yaml@a79ed6f0ee22f5d8334a9aadc63c3c5c7694ade7 # v1.2.1
 
   lint-workflows:
     permissions:
       contents: read
-    uses: homelab-selfuryon/github-workflows/.github/workflows/lint-workflows.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
+    uses: homelab-selfuryon/github-workflows/.github/workflows/lint-workflows.yaml@a79ed6f0ee22f5d8334a9aadc63c3c5c7694ade7 # v1.2.1
 
   # The render of staging and prod at the PR's base and head, diff in the job summary. Not in
   # final-check: it fails a Renovate PR whose render changes, so that one waits for a person
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: homelab-selfuryon/github-workflows/.github/workflows/render-diff.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
+    uses: homelab-selfuryon/github-workflows/.github/workflows/render-diff.yaml@a79ed6f0ee22f5d8334a9aadc63c3c5c7694ade7 # v1.2.1
 
   # The single required status check (branch ruleset in platform-terraform/github).
   final-check:

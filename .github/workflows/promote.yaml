@@ -32,4 +32,4 @@ jobs:
       contents: read
       packages: read
       id-token: write
-    uses: homelab-selfuryon/github-workflows/.github/workflows/app-promote.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
+    uses: homelab-selfuryon/github-workflows/.github/workflows/app-promote.yaml@a79ed6f0ee22f5d8334a9aadc63c3c5c7694ade7 # v1.2.1
