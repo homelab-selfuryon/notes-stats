@@ -29,4 +29,4 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: homelab-selfuryon/github-workflows/.github/workflows/app-preview.yaml@c3c7fe79396405989cbef0eca743e2f810389842 # v1.2.0
+    uses: homelab-selfuryon/github-workflows/.github/workflows/app-preview.yaml@a79ed6f0ee22f5d8334a9aadc63c3c5c7694ade7 # v1.2.1
