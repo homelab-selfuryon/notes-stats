@@ -6,6 +6,10 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Re-run a release from its tag (`gh workflow run release.yaml --ref vX.Y.Z`) when the tag push
+  # did not start one, e.g. a startup failure, which GitHub cannot retry. Tags are immutable, and
+  # app-release refuses any ref that is not a `v*` tag on main.
+  workflow_dispatch:
 
 permissions: {}
 
