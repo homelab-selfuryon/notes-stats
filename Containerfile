@@ -5,7 +5,7 @@
 # The Rust version of the build stage must equal `channel` in rust-toolchain.toml (`devenv test`
 # checks it).
 
-FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS build
+FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS build
 ARG BIN=notes-stats
 WORKDIR /src
 # Only what the build needs: the toolchain is the one of the image, not rust-toolchain.toml
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && install -D "target/release/${BIN}" /out/app
 
 # distroless: no shell, no package manager; glibc, libgcc and CA certificates; user 65532.
-FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
 COPY --from=build /out/app /app
 USER 65532:65532
 ENTRYPOINT ["/app"]
