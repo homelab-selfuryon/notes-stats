@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/homelab-selfuryon/notes-stats/compare/v0.2.1...v0.2.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** build on trixie, run on distroless cc-debian13 ([#38](https://github.com/homelab-selfuryon/notes-stats/issues/38)) ([f983fc1](https://github.com/homelab-selfuryon/notes-stats/commit/f983fc11666668beec7ef3fe7782507db2529889))
+
 ## [0.2.1](https://github.com/homelab-selfuryon/notes-stats/compare/v0.2.0...v0.2.1) (2026-12-03)
 
 
