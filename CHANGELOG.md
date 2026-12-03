@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/homelab-selfuryon/notes-stats/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** allow re-running a release from its tag ([#36](https://github.com/homelab-selfuryon/notes-stats/issues/36)) ([771b855](https://github.com/homelab-selfuryon/notes-stats/commit/771b855dbd7ff79cec6af73cc10c5f1e460de83f))
+* **deps:** update dependency homelab-selfuryon/platform-kit to v0.3.0 ([#35](https://github.com/homelab-selfuryon/notes-stats/issues/35)) ([b201e68](https://github.com/homelab-selfuryon/notes-stats/commit/b201e686951e24fe550583acf7f3878fdb737afa))
+
 ## [0.2.0](https://github.com/homelab-selfuryon/notes-stats/compare/v0.1.0...v0.2.0) (2026-12-02)
 
 
